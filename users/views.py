@@ -2,6 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from .serializers import RegisterSerializer, UserSerializer
+from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
 from .serializers import LoginSerializer, UserSerializer, LogoutSerializer
@@ -97,9 +98,8 @@ class LogoutView(APIView):
                 token.blacklist()
 
                 return Response({"message": "Logout successful."}, status=status.HTTP_205_RESET_CONTENT)
-            except Exception as e:
-                print(e)
-                return Response({"message": "An error occurred during logout."}, status=status.HTTP_400_BAD_REQUEST)
+            except TokenError:
+                return Response({"message": "Invalid or expired token."}, status=status.HTTP_400_BAD_REQUEST)
         else:
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 

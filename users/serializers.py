@@ -24,3 +24,5 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
         fields = ['id', 'full_name', 'email', 'phone_number', 'role', 'profile_picture', 'is_active', 'address', 'created_at', 'updated_at']
+        # People edit their own profile with this, so it must not change what they can do.
+        read_only_fields = ['role', 'is_active', 'created_at']
