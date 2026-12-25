@@ -1,7 +1,7 @@
 from django.db import models
 
 from django.db import models
-from django.utils.timezone import now
+from django.utils.timezone import localdate, now
 from users.models import CustomUser
 from vehicles.models import Vehicle
 from django.core.validators import MinValueValidator
@@ -18,7 +18,7 @@ class Booking(models.Model):
     vehicle = models.ForeignKey(Vehicle, on_delete=models.CASCADE)
     pickup_location = models.CharField(max_length=255)
     drop_off_location = models.CharField(max_length=255)
-    booking_date = models.DateField(default=now)
+    booking_date = models.DateField(default=localdate)
     start_date = models.DateTimeField()
     end_date = models.DateTimeField()
     total_cost = models.PositiveIntegerField()
